@@ -265,20 +265,6 @@ section{padding:120px 0;position:relative}
 .gear span{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;padding:8px 14px;border-radius:999px;background:var(--bg-3);border:1px solid var(--line-2);color:#ddd7cb}
 .gear span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
 
-/* TESTIMONIALS */
-.testi{background:var(--bg-2);border-block:1px solid var(--line);overflow:hidden}
-.testi .wrap{position:relative;z-index:1}
-.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
-.quote{padding:32px;border-radius:20px;background:linear-gradient(180deg,#151518,#0d0d0f);border:1px solid var(--line-2);display:flex;flex-direction:column;position:relative;overflow:hidden}
-.quote::before{content:"“";position:absolute;right:18px;top:-18px;font-family:Saira;font-weight:800;font-size:9rem;color:var(--c);opacity:.2;line-height:1}
-.quote .stars{color:var(--gold-3);letter-spacing:3px;margin-bottom:16px}
-.quote p{color:#ddd7cb;font-size:.98rem;flex:1;position:relative}
-.quote footer{display:flex;gap:12px;align-items:center;margin-top:24px;padding-top:20px;border-top:1px solid var(--line-2)}
-.avatar{width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none;border:2px solid var(--c)}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.quote footer b{display:block;font-size:.95rem}
-.quote footer small{color:var(--muted);font-size:.8rem}
-
 /* INSTAGRAM */
 .insta-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:40px}
 .insta-grid a{aspect-ratio:1;border-radius:12px;overflow:hidden;position:relative;background:var(--bg-3)}
@@ -364,7 +350,7 @@ footer.site{padding:70px 0 30px;border-top:1px solid var(--line);background:#040
   .stats .wrap{grid-template-columns:repeat(2,1fr)}
   .stat:nth-child(2){border-right:0}
   .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
-  .steps,.quotes{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
   .foot{grid-template-columns:1fr 1fr}
   .foot > div:first-child{grid-column:1/-1}
   .about-badge{left:10px}
@@ -605,34 +591,8 @@ footer.site{padding:70px 0 30px;border-top:1px solid var(--line);background:#040
   </div>
 </section>
 
-<!-- TESTIMONIALS -->
-<section class="testi">
-  <div class="glow" style="width:500px;height:500px;background:#e8c46a;left:30%;top:-250px;opacity:.1"></div>
-  <div class="wrap">
-    <div class="eyebrow reveal">Depoimentos</div>
-    <h2 class="reveal">Quem viveu, <span class="gold-text">recomenda</span></h2>
-    <div class="quotes">
-      <blockquote class="quote reveal" style="--c:var(--c-futebol)">
-        <div class="stars">★★★★★</div>
-        <p>“As fotos da nossa final ficaram inacreditáveis. Pegou cada lance, cada comemoração. O time inteiro trocou a foto de perfil!”</p>
-        <footer><span class="avatar"><img src="assets/img/fut-chute.webp" alt="" loading="lazy"></span><div><b>Carlos F.</b><small>Técnico · Futebol amador</small></div></footer>
-      </blockquote>
-      <blockquote class="quote reveal d1" style="--c:var(--c-corrida)">
-        <div class="stars">★★★★★</div>
-        <p>“Achei minhas fotos da corrida em segundos pelo número de peito. Qualidade absurda, parece revista.”</p>
-        <footer><span class="avatar"><img src="assets/img/cor-por-do-sol.webp" alt="" loading="lazy"></span><div><b>Ana S.</b><small>Corredora · 21 km</small></div></footer>
-      </blockquote>
-      <blockquote class="quote reveal d2" style="--c:var(--c-ciclismo)">
-        <div class="stars">★★★★★</div>
-        <p>“Profissional, pontual e entrega muito rápida. Já fechamos a cobertura de todas as etapas do circuito.”</p>
-        <footer><span class="avatar"><img src="assets/img/cic-dupla.webp" alt="" loading="lazy"></span><div><b>Marcos E.</b><small>Organizador de eventos</small></div></footer>
-      </blockquote>
-    </div>
-  </div>
-</section>
-
 <!-- INSTAGRAM -->
-<section id="instagram">
+<section id="instagram" style="background:var(--bg-2);border-block:1px solid var(--line)">
   <div class="wrap">
     <div class="sec-head" style="margin-bottom:0">
       <div>
