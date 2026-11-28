@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RB Fotografia Esportiva</title>
+<meta name="description" content="Fotografia esportiva profissional: futebol, corrida, ciclismo, lutas e muito mais. Cobertura de eventos, atletas e equipes. Cada segundo vira história.">
+<meta name="theme-color" content="#070707">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RB Fotografia Esportiva">
+<meta property="og:description" content="Cada segundo vira história. Cobertura de eventos, atletas e equipes.">
+<meta property="og:image" content="https://netofrazao-dev.github.io/rb-fotografia/assets/og.jpg">
+<meta property="og:url" content="https://netofrazao-dev.github.io/rb-fotografia/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo-rb.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Josefin+Sans:wght@400;600&family=Saira:ital,wght@0,500;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/hero-futebol.webp">
+<style>
+:root{
+  --bg:#070707; --bg-2:#0e0e0f; --bg-3:#16161a;
+  --line:rgba(232,196,106,.16); --line-2:rgba(255,255,255,.08);
+  --text:#f4f1ea; --muted:#a39e93;
+  --gold-1:#a8742a; --gold-2:#c8923a; --gold-3:#e8c46a; --gold-4:#f6e9a8;
+  --gold:linear-gradient(115deg,var(--gold-1) 0%,var(--gold-2) 25%,var(--gold-3) 52%,var(--gold-4) 68%,var(--gold-2) 100%);
+  /* cores por modalidade */
+  --c-futebol:#22c55e; --c-corrida:#ff7a1a; --c-ciclismo:#14c8e0; --c-quadra:#a66bff; --c-lutas:#ff4757; --c-agua:#3b82f6;
+  --cream:#f5f0e6; --ink:#15130f; --gold-ink:#94661c;
+  --radius:16px; --max:1240px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
+.gold-text{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font-family:"Josefin Sans",sans-serif;font-weight:600;letter-spacing:.35em;text-transform:uppercase;font-size:.78rem;color:var(--gold-3);display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:38px;height:1px;background:currentColor}
+h1,h2,h3,h4{font-family:Saira,sans-serif;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(2.1rem,4.8vw,3.6rem);font-weight:800;text-transform:uppercase;margin:14px 0 18px}
+.lead{color:var(--muted);max-width:620px;font-size:1.06rem}
+section{padding:120px 0;position:relative}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;font-weight:600;font-size:.95rem;transition:transform .3s var(--ease),box-shadow .3s,background-position .6s,border-color .3s,color .3s;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-gold{background:var(--gold);background-size:200% 100%;color:#1a1206;box-shadow:0 10px 30px -10px rgba(232,196,106,.55)}
+.btn-gold:hover{transform:translateY(-2px);background-position:100% 0;box-shadow:0 16px 40px -12px rgba(232,196,106,.75)}
+.btn-ghost{border:1px solid rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(8px);background:rgba(255,255,255,.04)}
+.btn-ghost:hover{border-color:var(--gold-3);color:var(--gold-3)}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s,padding .4s,border-color .4s;padding:22px 0;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(7,7,7,.8);backdrop-filter:blur(16px) saturate(1.4);padding:12px 0;border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:36px;width:auto}
+.brand span{font-family:"Josefin Sans";letter-spacing:.3em;font-size:.7rem;line-height:1.35;color:var(--muted);text-transform:uppercase}
+.brand b{display:block;color:var(--text);font-weight:600}
+.menu{display:flex;gap:30px;align-items:center}
+.menu a:not(.btn){font-size:.9rem;color:#dcd7cc;position:relative;padding:4px 0}
+.menu a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-2px;height:1px;width:0;background:var(--gold-3);transition:width .3s var(--ease)}
+.menu a:not(.btn):hover{color:#fff}
+.menu a:not(.btn):hover::after{width:100%}
+.menu .btn{padding:11px 22px}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);align-items:center;justify-content:center;background:rgba(0,0,0,.3)}
+.burger span,.burger span::before,.burger span::after{display:block;width:18px;height:1.5px;background:var(--gold-3);position:relative;transition:.3s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.nav.open .burger span{background:transparent}
+.nav.open .burger span::before{top:0;transform:rotate(45deg)}
+.nav.open .burger span::after{top:0;transform:rotate(-45deg)}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;align-items:flex-end;padding:140px 0 90px;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2;background:#0a0a0a}
+.hero-bg .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.hero-bg .slide.on{opacity:1}
+.hero-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 8s linear}
+.hero-bg .slide.on img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(180deg,rgba(7,7,7,.65) 0%,rgba(7,7,7,.1) 30%,rgba(7,7,7,.35) 60%,var(--bg) 100%),
+  linear-gradient(90deg,rgba(7,7,7,.92) 0%,rgba(7,7,7,.55) 40%,rgba(7,7,7,0) 70%)}
+.hero-inner{display:grid;grid-template-columns:1fr 300px;gap:50px;align-items:end;width:100%}
+.live{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border-radius:999px;background:rgba(0,0,0,.45);border:1px solid var(--line-2);backdrop-filter:blur(10px);font-size:.82rem;margin-bottom:26px}
+.live i{width:8px;height:8px;border-radius:50%;background:#ff4757;box-shadow:0 0 0 0 rgba(255,71,87,.7);animation:live 1.6s infinite;flex:none}
+.live b{color:var(--gold-3);font-weight:600}
+@keyframes live{70%{box-shadow:0 0 0 10px rgba(255,71,87,0)}100%{box-shadow:0 0 0 0 rgba(255,71,87,0)}}
+.hero h1{font-size:clamp(2.9rem,8vw,6.6rem);font-weight:800;text-transform:uppercase;letter-spacing:-.025em;line-height:.95;text-shadow:0 10px 40px rgba(0,0,0,.4)}
+.hero h1 em{font-style:italic;display:inline-block;padding-right:.08em;text-shadow:none}
+.hero p{color:#e2ddd2;font-size:1.15rem;max-width:540px;margin:24px 0 36px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-thumbs{display:flex;flex-direction:column;gap:10px}
+.hthumb{display:flex;gap:12px;align-items:center;padding:8px;border-radius:14px;background:rgba(0,0,0,.42);border:1px solid var(--line-2);backdrop-filter:blur(12px);text-align:left;transition:.3s;position:relative;overflow:hidden}
+.hthumb img{width:64px;height:48px;object-fit:cover;border-radius:8px;flex:none}
+.hthumb small{display:block;font-family:"Josefin Sans";letter-spacing:.2em;text-transform:uppercase;font-size:.62rem;color:var(--c)}
+.hthumb b{font-family:Saira;font-size:.95rem;font-weight:700;line-height:1.2}
+.hthumb::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--c)}
+.hthumb.on{border-color:color-mix(in srgb,var(--c) 55%,transparent);background:rgba(0,0,0,.6)}
+.hthumb.on::after{animation:prog 6s linear forwards}
+.hthumb:hover{transform:translateX(-4px)}
+@keyframes prog{to{width:100%}}
+.dots{display:none;gap:8px;margin-top:26px}
+.dots button{width:26px;height:3px;background:rgba(255,255,255,.3);border-radius:2px;transition:.4s}
+.dots button.on{background:var(--gold-3);width:50px}
+
+/* STATS */
+.stats{padding:0;border-block:1px solid var(--line);background:var(--bg-2)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:36px 20px;text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat strong{display:block;font-family:Saira;font-weight:800;font-size:clamp(1.9rem,3.8vw,2.9rem);line-height:1}
+.stat span{font-size:.82rem;color:var(--muted);letter-spacing:.06em}
+
+/* MARQUEE */
+.marquee{overflow:hidden;padding:20px 0;background:var(--gold);transform:rotate(-1.2deg);margin:40px -20px 0;box-shadow:0 20px 50px -20px rgba(232,196,106,.35);position:relative;z-index:2}
+.marquee-track{display:flex;gap:40px;width:max-content;animation:mq 45s linear infinite}
+.marquee span{font-family:Saira;font-weight:800;font-style:italic;font-size:1.45rem;text-transform:uppercase;color:#1a1206;display:flex;align-items:center;gap:40px;white-space:nowrap}
+.marquee span::after{content:"";width:10px;height:10px;border-radius:50%;background:#1a1206}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* MODALIDADES */
+.mods{padding-top:100px;overflow:hidden}
+.mod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:50px}
+.mod{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3.4;display:flex;align-items:flex-end;padding:26px;isolation:isolate;cursor:pointer;border:1px solid var(--line-2);transition:transform .5s var(--ease),box-shadow .5s}
+.mod img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1s var(--ease)}
+.mod::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.85) 100%),linear-gradient(0deg,color-mix(in srgb,var(--c) 45%,transparent),transparent 55%)}
+.mod:hover{transform:translateY(-6px);box-shadow:0 30px 60px -25px var(--c)}
+.mod:hover img{transform:scale(1.08)}
+.mod .chip{position:absolute;top:20px;left:20px;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:999px;background:var(--c);color:#0a0a0a}
+.mod h3{font-size:1.9rem;font-weight:800;text-transform:uppercase;font-style:italic}
+.mod p{font-size:.86rem;color:#ddd8cd}
+.mod .arrow{position:absolute;right:22px;bottom:24px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);transition:.4s var(--ease)}
+.mod .arrow svg{width:18px;height:18px}
+.mod:hover .arrow{background:var(--c);color:#0a0a0a;transform:rotate(-45deg)}
+
+/* PORTFOLIO */
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid var(--line-2);font-size:.86rem;color:#d4cec2;transition:.25s;background:rgba(255,255,255,.02)}
+.filters button i{width:8px;height:8px;border-radius:50%;background:var(--c,var(--gold-3))}
+.filters button:hover{border-color:var(--c,var(--gold-3));color:#fff}
+.filters button.on{background:var(--c,var(--gold-3));color:#0a0a0a;border-color:transparent;font-weight:600}
+.filters button.on i{background:#0a0a0a}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:250px;gap:14px;grid-auto-flow:dense}
+.tile{position:relative;border-radius:var(--radius);overflow:hidden;cursor:zoom-in;background:var(--bg-3)}
+.tile.tall{grid-row:span 2}
+.tile.wide{grid-column:span 2}
+.tile.hide{display:none}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.tile:hover img{transform:scale(1.07)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.85));opacity:0;transition:.4s}
+.tile:hover::after{opacity:1}
+.tile figcaption{position:absolute;inset:auto 0 0 0;padding:18px 20px;z-index:1;transform:translateY(20px);opacity:0;transition:.45s var(--ease)}
+.tile:hover figcaption,.tile:focus-visible figcaption{transform:none;opacity:1}
+.tile figcaption small{display:inline-block;font-size:.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--c);color:#0a0a0a;margin-bottom:6px}
+.tile figcaption b{display:block;font-family:Saira;font-size:1.15rem;font-weight:700}
+.tile .zoom{position:absolute;top:14px;right:14px;z-index:1;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);opacity:0;transform:scale(.8);transition:.35s var(--ease)}
+.tile .zoom svg{width:16px;height:16px}
+.tile:hover .zoom{opacity:1;transform:none}
+.tile:focus-visible{outline:2px solid var(--gold-3);outline-offset:3px}
+.center{text-align:center;margin-top:44px}
+
+/* BANNER */
+.banner{min-height:78vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;isolation:isolate}
+.banner .bg{position:absolute;inset:-15% 0;z-index:-2;background:url(assets/img/fut-noite.webp) center/cover;will-change:transform}
+.banner::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(7,7,7,.2),rgba(7,7,7,.8) 75%),linear-gradient(180deg,var(--bg),transparent 25%,transparent 75%,var(--bg))}
+.banner blockquote{font-family:Saira;font-weight:800;font-style:italic;text-transform:uppercase;font-size:clamp(2rem,5.5vw,4.4rem);line-height:1;max-width:960px;margin:0 auto}
+.banner cite{display:block;margin-top:26px;font-style:normal;font-family:"Josefin Sans";letter-spacing:.35em;text-transform:uppercase;font-size:.8rem;color:var(--gold-3)}
+
+/* BEFORE/AFTER */
+.ba-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center}
+.ba{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/2;user-select:none;--x:50%;box-shadow:0 40px 80px -30px #000;border:1px solid var(--line-2)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .before{filter:saturate(.15) contrast(.78) brightness(1.12);clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ba .after{filter:saturate(1.2) contrast(1.06)}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none}
+.ba .handle::after{content:"";position:absolute;top:50%;left:50%;width:52px;height:52px;border-radius:50%;transform:translate(-50%,-50%);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='m9 7-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/24px no-repeat;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .lbl{position:absolute;top:16px;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:999px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);pointer-events:none}
+.ba .lbl.l{left:16px}.ba .lbl.r{right:16px;background:var(--gold);color:#1a1206}
+.checks{list-style:none;display:grid;gap:14px;margin-top:28px}
+.checks li{display:flex;gap:14px;align-items:center;color:#d8d2c6}
+.checks li span{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(232,196,106,.12);color:var(--gold-3)}
+.checks li span svg{width:14px;height:14px}
+
+/* FIND PHOTO */
+.find{background:var(--bg-2);border-block:1px solid var(--line);overflow:hidden}
+.find .wrap{position:relative;z-index:1}
+.find-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:60px;align-items:center}
+.card{background:linear-gradient(180deg,#1a1a1f,#121215);border:1px solid var(--line);border-radius:22px;padding:32px;box-shadow:0 30px 80px -30px rgba(0,0,0,.85)}
+.card h3{font-size:1.45rem;margin-bottom:6px}
+.card > p{color:var(--muted);font-size:.92rem;margin-bottom:22px}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+.field label{font-size:.75rem;letter-spacing:.09em;color:var(--muted);text-transform:uppercase}
+.field input,.field select,.field textarea{background:#0b0b0d;border:1px solid #2a2a30;border-radius:12px;padding:14px 16px;color:var(--text);font:inherit;font-size:.95rem;transition:border-color .25s,box-shadow .25s;width:100%;color-scheme:dark}
+.field textarea{resize:vertical;min-height:110px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold-3);box-shadow:0 0 0 3px rgba(232,196,106,.15)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card .btn{width:100%;justify-content:center;margin-top:6px}
+.results{margin-top:22px;display:none}
+.results.show{display:block;animation:fade .5s var(--ease)}
+.results-head{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;margin-bottom:12px;gap:10px}
+.results-head b{color:var(--gold-3)}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.thumb{aspect-ratio:1;border-radius:10px;overflow:hidden;position:relative;background:var(--bg-3)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb::after{content:"RB";position:absolute;inset:0;display:grid;place-items:center;font-family:Saira;font-weight:800;font-size:1.5rem;color:rgba(255,255,255,.55);text-shadow:0 2px 8px rgba(0,0,0,.4);background:repeating-linear-gradient(-35deg,transparent 0 14px,rgba(255,255,255,.08) 14px 15px)}
+.results .btn{margin-top:14px}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.events{display:grid;gap:12px;margin-top:30px}
+.event{display:flex;gap:16px;align-items:center;padding:12px;border-radius:16px;border:1px solid var(--line-2);background:rgba(255,255,255,.02);transition:.3s}
+.event:hover{border-color:var(--c);transform:translateX(4px);background:color-mix(in srgb,var(--c) 7%,transparent)}
+.event .ev-img{width:78px;height:78px;border-radius:12px;overflow:hidden;flex:none}
+.event .ev-img img{width:100%;height:100%;object-fit:cover}
+.event h4{font-size:1.08rem;font-weight:700}
+.event p{font-size:.82rem;color:var(--muted)}
+.event .tag{margin-left:auto;font-size:.7rem;font-weight:600;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);white-space:nowrap}
+
+/* SERVICES (light) */
+.light{background:var(--cream);color:var(--ink)}
+.light .eyebrow{color:var(--gold-ink)}
+.light .lead{color:#5d574c}
+.light .gold-text{background:linear-gradient(115deg,#8a5a14,#b98328 45%,#d4a640 70%,#8a5a14);-webkit-background-clip:text;background-clip:text}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px}
+.svc{border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.04),0 20px 40px -28px rgba(40,30,10,.35);transition:transform .45s var(--ease),box-shadow .45s;display:flex;flex-direction:column}
+.svc:hover{transform:translateY(-8px);box-shadow:0 30px 60px -30px rgba(40,30,10,.5)}
+.svc .pic{height:170px;position:relative}
+.svc .pic > div{position:absolute;inset:0;overflow:hidden}
+.svc .pic img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.svc:hover .pic img{transform:scale(1.07)}
+.svc .pic span{position:absolute;left:18px;bottom:-22px;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--gold);color:#1a1206;box-shadow:0 10px 20px -8px rgba(150,100,20,.6);z-index:1}
+.svc .pic span svg{width:22px;height:22px}
+.svc .body{padding:36px 22px 26px}
+.svc h3{font-size:1.25rem;margin-bottom:8px}
+.svc p{color:#6a6458;font-size:.9rem}
+.svc ul{list-style:none;margin-top:14px;display:grid;gap:6px}
+.svc li{font-size:.85rem;color:#3a362e;display:flex;gap:8px;align-items:center}
+.svc li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold-2);flex:none}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:70px;counter-reset:s}
+.step{border-top:1px solid rgba(0,0,0,.12);padding-top:26px;position:relative}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:Saira;font-weight:800;font-size:.95rem;color:var(--gold-ink);letter-spacing:.1em}
+.step::after{content:"";position:absolute;top:-1px;left:0;width:60px;height:2px;background:var(--gold)}
+.step h3{font-size:1.4rem;margin:10px 0 8px}
+.step p{color:#5d574c;font-size:.95rem}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:80px;align-items:center}
+.about-img{position:relative;aspect-ratio:4/5}
+.about-img .main{position:absolute;inset:0 18% 12% 0;border-radius:22px;overflow:hidden}
+.about-img .main img,.about-img .sub img{width:100%;height:100%;object-fit:cover}
+.about-img .sub{position:absolute;right:0;bottom:0;width:48%;aspect-ratio:1;border-radius:20px;overflow:hidden;border:6px solid var(--bg);box-shadow:0 30px 60px -20px #000}
+.about-badge{position:absolute;left:-18px;bottom:20%;background:rgba(22,22,26,.85);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 50px -20px #000}
+.about-badge img{width:52px}
+.about-badge small{display:block;color:var(--muted);font-size:.76rem}
+.about-badge b{font-family:Saira;font-size:1rem}
+.about p{color:#cfc9bc;margin-bottom:16px}
+.sign{font-family:Saira;font-style:italic;font-weight:800;font-size:1.6rem;margin-top:26px}
+.gear{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.gear span{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;padding:8px 14px;border-radius:999px;background:var(--bg-3);border:1px solid var(--line-2);color:#ddd7cb}
+.gear span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+
+/* TESTIMONIALS */
+.testi{background:var(--bg-2);border-block:1px solid var(--line);overflow:hidden}
+.testi .wrap{position:relative;z-index:1}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.quote{padding:32px;border-radius:20px;background:linear-gradient(180deg,#151518,#0d0d0f);border:1px solid var(--line-2);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.quote::before{content:"“";position:absolute;right:18px;top:-18px;font-family:Saira;font-weight:800;font-size:9rem;color:var(--c);opacity:.2;line-height:1}
+.quote .stars{color:var(--gold-3);letter-spacing:3px;margin-bottom:16px}
+.quote p{color:#ddd7cb;font-size:.98rem;flex:1;position:relative}
+.quote footer{display:flex;gap:12px;align-items:center;margin-top:24px;padding-top:20px;border-top:1px solid var(--line-2)}
+.avatar{width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none;border:2px solid var(--c)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.quote footer b{display:block;font-size:.95rem}
+.quote footer small{color:var(--muted);font-size:.8rem}
+
+/* INSTAGRAM */
+.insta-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:40px}
+.insta-grid a{aspect-ratio:1;border-radius:12px;overflow:hidden;position:relative;background:var(--bg-3)}
+.insta-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.insta-grid a::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.6'%3E%3Crect x='3' y='3' width='18' height='18' rx='5'/%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Ccircle cx='17.5' cy='6.5' r='.6' fill='white'/%3E%3C/svg%3E") center/32px no-repeat,linear-gradient(135deg,rgba(131,58,180,.75),rgba(253,29,29,.65),rgba(252,176,69,.75));opacity:0;transition:.35s}
+.insta-grid a:hover::after{opacity:1}
+.insta-grid a:hover img{transform:scale(1.08)}
+.ig-btn{background:linear-gradient(90deg,#833ab4,#fd1d1d,#fcb045);color:#fff;border:0}
+.ig-btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(253,29,29,.6)}
+
+/* CONTACT */
+.contact{overflow:hidden;isolation:isolate}
+.contact .bg{position:absolute;inset:0;z-index:-2;background:url(assets/img/cor-por-do-sol.webp) center/cover}
+.contact::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,7,7,.95) 0%,rgba(7,7,7,.82) 50%,rgba(7,7,7,.6) 100%),linear-gradient(180deg,var(--bg),transparent 20%)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.contact-list{display:grid;gap:14px;margin-top:34px}
+.contact-list a{display:flex;gap:16px;align-items:center;padding:16px 18px;border-radius:16px;border:1px solid var(--line-2);background:rgba(0,0,0,.35);backdrop-filter:blur(10px);transition:.3s}
+.contact-list a:hover{border-color:var(--c);transform:translateX(4px)}
+.contact-list .ci{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:#fff;flex:none}
+.contact-list .ci svg{width:22px;height:22px}
+.contact-list small{display:block;color:var(--muted);font-size:.78rem}
+.contact-list b{font-weight:600;word-break:break-word}
+
+/* FOOTER */
+footer.site{padding:70px 0 30px;border-top:1px solid var(--line);background:#040404}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;align-items:start}
+.foot img{width:230px}
+.foot p{color:var(--muted);font-size:.9rem;margin-top:14px;max-width:320px}
+.foot h4{font-family:"Josefin Sans";letter-spacing:.3em;text-transform:uppercase;font-size:.75rem;color:var(--gold-3);margin-bottom:16px}
+.foot ul{list-style:none;display:grid;gap:8px}
+.foot li a{color:var(--muted);font-size:.92rem}
+.foot li a:hover{color:#fff}
+.copy{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,255,255,.06);font-size:.8rem;color:#6d685e}
+
+/* FLOATING WHATS */
+.whats{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 12px 30px -8px rgba(37,211,102,.6);transition:transform .3s}
+.whats:hover{transform:scale(1.08)}
+.whats svg{width:30px;height:30px}
+.whats::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:pulse 2.2s infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(5,5,5,.96);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:60px 80px}
+.lb.open{display:flex;animation:fade .3s}
+.lb img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 30px 80px #000}
+.lb-cap{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:.85rem;color:var(--muted)}
+.lb-cap b{color:var(--text);font-family:Saira}
+.lb button{position:absolute;width:50px;height:50px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold-3);background:rgba(0,0,0,.5);transition:.25s}
+.lb button:hover{border-color:var(--gold-3);background:rgba(232,196,106,.1)}
+.lb button svg{width:20px;height:20px}
+.lb .close{top:18px;right:18px}
+.lb .prev{left:16px;top:50%;transform:translateY(-50%)}
+.lb .next{right:16px;top:50%;transform:translateY(-50%)}
+
+/* TOAST */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;z-index:120;background:var(--bg-3);border:1px solid var(--gold-3);color:var(--text);padding:14px 22px;border-radius:12px;font-size:.92rem;transition:transform .45s var(--ease),visibility .45s;max-width:calc(100% - 32px)}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+/* RESPONSIVE */
+@media (max-width:1100px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .tile.tall{grid-row:span 1}
+  .services{grid-template-columns:repeat(2,1fr)}
+  .insta-grid{grid-template-columns:repeat(3,1fr)}
+  .hero-inner{grid-template-columns:1fr}
+  .hero-thumbs{display:none}
+  .dots{display:flex}
+}
+@media (max-width:860px){
+  section{padding:84px 0}
+  .menu{position:fixed;top:0;left:0;right:0;height:100vh;height:100dvh;background:rgba(7,7,7,.98);flex-direction:column;justify-content:center;gap:26px;transform:translateY(-100%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s;z-index:-1}
+  .menu a:not(.btn){font-family:Saira;font-size:1.6rem;font-weight:700;text-transform:uppercase}
+  .nav.open .menu{transform:none;visibility:visible;transition:transform .5s var(--ease)}
+  .burger{display:flex}
+  .brand span{display:none}
+  .find-grid,.about-grid,.contact-grid,.ba-grid{grid-template-columns:1fr;gap:44px}
+  .mod-grid{grid-template-columns:repeat(2,1fr)}
+  .stats .wrap{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .steps,.quotes{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr 1fr}
+  .foot > div:first-child{grid-column:1/-1}
+  .about-badge{left:10px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .hero{padding-bottom:70px}
+  .grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px;gap:8px}
+  .tile.tall{grid-row:span 2}
+  .mod-grid{grid-template-columns:1fr}
+  .mod{aspect-ratio:16/11}
+  .services{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+  .thumbs{grid-template-columns:repeat(3,1fr)}
+  .event .tag{display:none}
+  .card{padding:24px 20px}
+  .lb{padding:60px 10px}
+  .lb .prev,.lb .next{top:auto;bottom:50px;transform:none}
+  .hero-ctas .btn{flex:1;justify-content:center}
+  .marquee span{font-size:1.15rem}
+  .live{font-size:.74rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#inicio" class="brand" aria-label="RB Fotografia Esportiva — início">
+      <img src="assets/logo-rb.webp" alt="RB">
+      <span><b>Fotografia</b>Esportiva</span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#portfolio">Portfólio</a>
+      <a href="#fotos">Encontre sua foto</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato" class="btn btn-gold">Solicitar orçamento</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menu"><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <div class="live reveal"><i></i>Próximo evento: <b>Corrida Noturna 10K</b> · 14 dez</div>
+      <h1 class="reveal d1">Cada segundo<br><em class="gold-text">vira história.</em></h1>
+      <p class="reveal d2">Fotografia esportiva que congela o momento decisivo — o gol, a chegada, o salto. Cobertura completa de eventos, atletas e equipes.</p>
+      <div class="hero-ctas reveal d3">
+        <a href="#portfolio" class="btn btn-gold">Ver portfólio
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#fotos" class="btn btn-ghost">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          Encontrar minhas fotos</a>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+    <div class="hero-thumbs reveal d2" id="heroThumbs"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats" id="numeros">
+  <div class="wrap">
+    <div class="stat"><strong class="gold-text" data-count="350" data-prefix="+">0</strong><span>eventos cobertos</span></div>
+    <div class="stat"><strong class="gold-text" data-count="120" data-prefix="+" data-suffix=" mil">0</strong><span>fotos entregues</span></div>
+    <div class="stat"><strong class="gold-text" data-count="48" data-suffix="h">0</strong><span>prazo médio de entrega</span></div>
+    <div class="stat"><strong class="gold-text" data-count="12" data-prefix="+">0</strong><span>modalidades esportivas</span></div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+<!-- MODALIDADES -->
+<section class="mods" id="modalidades">
+  <div class="glow" style="width:520px;height:520px;background:#22c55e;left:-260px;top:120px;opacity:.12"></div>
+  <div class="glow" style="width:520px;height:520px;background:#a66bff;right:-260px;bottom:0;opacity:.12"></div>
+  <div class="wrap" style="position:relative;z-index:1">
+    <div class="eyebrow reveal">O que eu fotografo</div>
+    <h2 class="reveal">Toda modalidade,<br><span class="gold-text">a mesma intensidade</span></h2>
+    <p class="lead reveal">Do gramado à piscina, do asfalto ao ringue. Clique numa modalidade para ver os trabalhos.</p>
+    <div class="mod-grid" id="mods"></div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow reveal">Portfólio</div>
+        <h2 class="reveal" style="margin-bottom:0">Momentos que<br><span class="gold-text">não se repetem</span></h2>
+      </div>
+      <div class="filters reveal" id="filters"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="center reveal">
+      <a href="https://www.instagram.com/rbaggiofotografia" target="_blank" rel="noopener" class="btn btn-ghost">Ver mais no Instagram
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- BANNER -->
+<section class="banner">
+  <div class="bg" id="parallax"></div>
+  <div class="wrap">
+    <blockquote class="reveal">A foto certa transforma<br>um lance em <span class="gold-text">lenda.</span></blockquote>
+    <cite class="reveal d1">RB Fotografia Esportiva</cite>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section id="edicao">
+  <div class="wrap ba-grid">
+    <div>
+      <div class="eyebrow reveal">Edição profissional</div>
+      <h2 class="reveal">Do clique<br><span class="gold-text">à obra final</span></h2>
+      <p class="lead reveal">Cada foto passa por tratamento de cor, contraste e nitidez para ficar com cara de capa de revista. Arraste e compare.</p>
+      <ul class="checks">
+        <li class="reveal"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg></span>Tratamento individual, foto por foto</li>
+        <li class="reveal d1"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg></span>Cores vivas e fiéis ao uniforme do time</li>
+        <li class="reveal d2"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg></span>Entrega em alta resolução e formato para redes</li>
+      </ul>
+    </div>
+    <div class="ba reveal" id="ba">
+      <img class="after" src="assets/img/qua-tenis.webp" alt="Foto tratada" loading="lazy">
+      <img class="before" src="assets/img/qua-tenis.webp" alt="Foto original sem tratamento" loading="lazy">
+      <span class="lbl l">Original</span><span class="lbl r">Tratada</span>
+      <div class="handle"></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois">
+    </div>
+  </div>
+</section>
+
+<!-- FIND YOUR PHOTO -->
+<section class="find" id="fotos">
+  <div class="glow" style="width:600px;height:600px;background:#ff7a1a;right:-250px;top:-200px;opacity:.14"></div>
+  <div class="glow" style="width:500px;height:500px;background:#14c8e0;left:-250px;bottom:-200px;opacity:.1"></div>
+  <div class="wrap find-grid">
+    <div>
+      <div class="eyebrow reveal">Para atletas</div>
+      <h2 class="reveal">Correu, jogou,<br><span class="gold-text">pedalou? Ache sua foto.</span></h2>
+      <p class="lead reveal">Selecione o evento e digite seu número de peito ou nome. Em segundos você encontra suas fotos em alta resolução, prontas para baixar e postar.</p>
+      <div class="events" id="events"></div>
+    </div>
+
+    <div class="card reveal" id="searchCard">
+      <h3>Buscar minhas fotos</h3>
+      <p>Galerias liberadas em até 48h após o evento.</p>
+      <div class="field">
+        <label for="ev">Evento</label>
+        <select id="ev"></select>
+      </div>
+      <div class="field">
+        <label for="bib">Nº de peito ou nome</label>
+        <input id="bib" placeholder="Ex.: 1257 ou Ana Souza" autocomplete="off">
+      </div>
+      <button class="btn btn-gold" id="searchBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>Buscar fotos</span>
+      </button>
+      <div class="results" id="results">
+        <div class="results-head"><span>Encontramos <b id="rCount">8</b> fotos suas</span><span style="color:var(--muted)">R$ 19,90 / foto</span></div>
+        <div class="thumbs" id="thumbs"></div>
+        <button class="btn btn-gold" id="buyBtn">Comprar pacote completo · R$ 69,90</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="light" id="servicos">
+  <div class="wrap">
+    <div class="eyebrow reveal">Serviços</div>
+    <h2 class="reveal">Cobertura <span class="gold-text">sob medida</span></h2>
+    <p class="lead reveal">Do campeonato de bairro à grande prova de rua: equipamento profissional, olhar treinado e entrega rápida.</p>
+    <div class="services">
+      <article class="svc reveal">
+        <div class="pic"><div><img src="assets/img/cic-pelotao.webp" alt="" loading="lazy"></div><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span></div>
+        <div class="body"><h3>Eventos esportivos</h3><p>Corridas, campeonatos, torneios e copas com cobertura completa.</p>
+        <ul><li>Equipe de fotógrafos</li><li>Galeria online por evento</li><li>Venda de fotos aos atletas</li></ul></div>
+      </article>
+      <article class="svc reveal d1">
+        <div class="pic"><div><img src="assets/img/cor-por-do-sol.webp" alt="" loading="lazy"></div><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span></div>
+        <div class="body"><h3>Atletas & ensaios</h3><p>Ensaios individuais para atletas, perfis de patrocínio e redes sociais.</p>
+        <ul><li>Ensaio em ação e retrato</li><li>Tratamento premium</li><li>Kit para mídia</li></ul></div>
+      </article>
+      <article class="svc reveal d2">
+        <div class="pic"><div><img src="assets/img/hero-futebol.webp" alt="" loading="lazy"></div><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/></svg></span></div>
+        <div class="body"><h3>Clubes & equipes</h3><p>Acompanhamento de temporada, fotos oficiais e conteúdo para a torcida.</p>
+        <ul><li>Foto oficial do elenco</li><li>Jogos da temporada</li><li>Pacotes mensais</li></ul></div>
+      </article>
+      <article class="svc reveal d3">
+        <div class="pic"><div><img src="assets/img/qua-cesta.webp" alt="" loading="lazy"></div><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l2-3h4l2 3"/></svg></span></div>
+        <div class="body"><h3>Marcas & patrocínio</h3><p>Imagens para campanhas, ativações de marca e conteúdo comercial.</p>
+        <ul><li>Direção de cena</li><li>Licença de uso de imagem</li><li>Formatos para redes</li></ul></div>
+      </article>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal"><h3>Você chama</h3><p>Conta sobre o evento, data, local e o que precisa. Respondemos rápido pelo WhatsApp.</p></div>
+      <div class="step reveal d1"><h3>A gente cobre</h3><p>Chegamos antes, conhecemos o terreno e garantimos os ângulos dos momentos decisivos.</p></div>
+      <div class="step reveal d2"><h3>Você recebe</h3><p>Fotos tratadas em alta resolução, em galeria online, em até 48 horas.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="sobre">
+  <div class="wrap about-grid">
+    <div class="about-img reveal">
+      <div class="main"><img src="assets/img/sobre-fotografo.webp" alt="Fotógrafo em ação" loading="lazy"></div>
+      <div class="sub"><img src="assets/img/sobre-camera.webp" alt="Câmera profissional com lente teleobjetiva" loading="lazy"></div>
+      <div class="about-badge">
+        <img src="assets/logo-rb.webp" alt="">
+        <div><small>Desde 2018</small><b>Paixão pelo esporte</b></div>
+      </div>
+    </div>
+    <div>
+      <div class="eyebrow reveal">Sobre</div>
+      <h2 class="reveal">Atrás da lente,<br><span class="gold-text">um apaixonado por esporte</span></h2>
+      <p class="reveal">Sou o fotógrafo por trás da RB Fotografia Esportiva. Comecei registrando os jogos dos amigos na beira do campo e nunca mais parei. Hoje acompanho atletas, clubes e eventos registrando aquilo que o placar não mostra: a garra, a emoção e o suor de cada conquista.</p>
+      <p class="reveal">Meu trabalho é estar no lugar certo no segundo certo — para que você reviva aquele momento para sempre.</p>
+      <div class="gear reveal">
+        <span style="--c:var(--c-futebol)">Futebol & Futsal</span><span style="--c:var(--c-corrida)">Corridas de rua</span><span style="--c:var(--c-ciclismo)">Ciclismo & MTB</span><span style="--c:var(--c-lutas)">Lutas</span><span style="--c:var(--c-quadra)">Vôlei & Basquete</span><span style="--c:var(--c-agua)">Natação & Surf</span>
+      </div>
+      <div class="sign gold-text reveal">— RB Fotografia</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi">
+  <div class="glow" style="width:500px;height:500px;background:#e8c46a;left:30%;top:-250px;opacity:.1"></div>
+  <div class="wrap">
+    <div class="eyebrow reveal">Depoimentos</div>
+    <h2 class="reveal">Quem viveu, <span class="gold-text">recomenda</span></h2>
+    <div class="quotes">
+      <blockquote class="quote reveal" style="--c:var(--c-futebol)">
+        <div class="stars">★★★★★</div>
+        <p>“As fotos da nossa final ficaram inacreditáveis. Pegou cada lance, cada comemoração. O time inteiro trocou a foto de perfil!”</p>
+        <footer><span class="avatar"><img src="assets/img/fut-chute.webp" alt="" loading="lazy"></span><div><b>Carlos F.</b><small>Técnico · Futebol amador</small></div></footer>
+      </blockquote>
+      <blockquote class="quote reveal d1" style="--c:var(--c-corrida)">
+        <div class="stars">★★★★★</div>
+        <p>“Achei minhas fotos da corrida em segundos pelo número de peito. Qualidade absurda, parece revista.”</p>
+        <footer><span class="avatar"><img src="assets/img/cor-por-do-sol.webp" alt="" loading="lazy"></span><div><b>Ana S.</b><small>Corredora · 21 km</small></div></footer>
+      </blockquote>
+      <blockquote class="quote reveal d2" style="--c:var(--c-ciclismo)">
+        <div class="stars">★★★★★</div>
+        <p>“Profissional, pontual e entrega muito rápida. Já fechamos a cobertura de todas as etapas do circuito.”</p>
+        <footer><span class="avatar"><img src="assets/img/cic-dupla.webp" alt="" loading="lazy"></span><div><b>Marcos E.</b><small>Organizador de eventos</small></div></footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section id="instagram">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:0">
+      <div>
+        <div class="eyebrow reveal">Instagram</div>
+        <h2 class="reveal" style="margin-bottom:0;font-size:clamp(1.6rem,4.4vw,3.4rem);text-transform:none"><span class="gold-text">@rbaggiofotografia</span></h2>
+      </div>
+      <a href="https://www.instagram.com/rbaggiofotografia" target="_blank" rel="noopener" class="btn ig-btn reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>
+        Seguir no Instagram</a>
+    </div>
+    <div class="insta-grid" id="insta"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contato">
+  <div class="bg"></div>
+  <div class="wrap contact-grid">
+    <div>
+      <div class="eyebrow reveal">Contato</div>
+      <h2 class="reveal">Vamos registrar<br><span class="gold-text">o seu próximo evento?</span></h2>
+      <p class="lead reveal" style="color:#cfc9bc">Conte rapidinho sobre o evento e receba um orçamento sem compromisso direto no WhatsApp.</p>
+      <div class="contact-list">
+        <a href="#" class="reveal js-whats" style="--c:#25d366">
+          <span class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></span>
+          <div><small>WhatsApp</small><b>(00) 00000-0000</b></div>
+        </a>
+        <a href="https://www.instagram.com/rbaggiofotografia" target="_blank" rel="noopener" class="reveal d1" style="--c:#e1306c">
+          <span class="ci" style="background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></span>
+          <div><small>Instagram</small><b>@rbaggiofotografia</b></div>
+        </a>
+        <a href="mailto:contato@rbfotografia.com.br" class="reveal d2" style="--c:var(--gold-3)">
+          <span class="ci" style="background:var(--gold);color:#1a1206"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <div><small>E-mail</small><b>contato@rbfotografia.com.br</b></div>
+        </a>
+      </div>
+    </div>
+
+    <form class="card reveal" id="contactForm">
+      <h3>Solicitar orçamento</h3>
+      <p>Respondemos em poucas horas.</p>
+      <div class="row2">
+        <div class="field"><label for="cName">Seu nome</label><input id="cName" required placeholder="Nome completo"></div>
+        <div class="field"><label for="cPhone">WhatsApp</label><input id="cPhone" required placeholder="(00) 00000-0000" inputmode="tel"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="cType">Tipo de serviço</label>
+          <select id="cType"><option>Evento esportivo</option><option>Ensaio de atleta</option><option>Clube / equipe</option><option>Marca / patrocínio</option><option>Outro</option></select>
+        </div>
+        <div class="field"><label for="cDate">Data do evento</label><input id="cDate" type="date"></div>
+      </div>
+      <div class="field"><label for="cMsg">Conte sobre o evento</label><textarea id="cMsg" placeholder="Modalidade, local, nº de participantes..."></textarea></div>
+      <button class="btn btn-gold" type="submit">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21 23 12 2 3v7l15 2-15 2z"/></svg>
+        Enviar pelo WhatsApp
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img src="assets/logo-full.webp" alt="RB Fotografia Esportiva">
+        <p>Fotografia esportiva profissional. Cada segundo vira história.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul><li><a href="#portfolio">Portfólio</a></li><li><a href="#fotos">Encontre sua foto</a></li><li><a href="#servicos">Serviços</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#contato">Contato</a></li></ul>
+      </div>
+      <div>
+        <h4>Redes</h4>
+        <ul><li><a href="https://www.instagram.com/rbaggiofotografia" target="_blank" rel="noopener">Instagram</a></li><li><a href="#" class="js-whats">WhatsApp</a></li><li><a href="mailto:contato@rbfotografia.com.br">E-mail</a></li></ul>
+      </div>
+    </div>
+    <div class="copy"><span>© <span id="yr"></span> RB Fotografia Esportiva. Todos os direitos reservados.</span><span>Protótipo · imagens ilustrativas (Unsplash)</span></div>
+  </div>
+</footer>
+
+<a href="#" class="whats js-whats" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+</a>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visualizar foto">
+  <button class="close" id="lbClose" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="prev" id="lbPrev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 6-6 6 6 6"/></svg></button>
+  <img id="lbImg" alt="">
+  <button class="next" id="lbNext" aria-label="Próxima"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button>
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ====== CONFIGURAÇÃO — troque pelos dados reais do cliente ====== */
+const WHATSAPP = "5500000000000"; // DDI + DDD + número, só dígitos
+
+/* ====== Imagens (pasta assets/img) — substituir pelas fotos do fotógrafo ====== */
+const IMG = (n) => `assets/img/${n}.webp`;
+
+const CATS = {
+  futebol:  { name: "Futebol",         c: "var(--c-futebol)",  cover: "fut-voleio",    desc: "Campo, society e futsal" },
+  corrida:  { name: "Corrida",         c: "var(--c-corrida)",  cover: "cor-silhuetas", desc: "Corridas de rua e trail" },
+  ciclismo: { name: "Ciclismo",        c: "var(--c-ciclismo)", cover: "cic-dupla",     desc: "Speed, MTB e gravel" },
+  quadra:   { name: "Quadra",          c: "var(--c-quadra)",   cover: "qua-volei",     desc: "Vôlei, basquete e tênis" },
+  lutas:    { name: "Lutas & Fitness", c: "var(--c-lutas)",    cover: "lut-luvas",     desc: "Boxe, jiu-jitsu e cross" },
+  agua:     { name: "Aquáticos",       c: "var(--c-agua)",     cover: "agu-surf",      desc: "Natação, surf e triathlon" },
+};
+
+const PHOTOS = [
+  { n: "fut-chute",      cat: "futebol",  t: "Chute decisivo",       s: "tall" },
+  { n: "qua-volei",      cat: "quadra",   t: "Vôlei ao pôr do sol",  s: "wide" },
+  { n: "cor-silhuetas",  cat: "corrida",  t: "Corrida ao amanhecer", s: "" },
+  { n: "agu-surf",       cat: "agua",     t: "Dentro do tubo",       s: "tall" },
+  { n: "fut-gol",        cat: "futebol",  t: "Bola na rede",         s: "wide" },
+  { n: "cic-pelotao",    cat: "ciclismo", t: "Pelotão em ritmo",     s: "" },
+  { n: "lut-luvas",      cat: "lutas",    t: "Pronto pro round",     s: "tall" },
+  { n: "qua-saibro",     cat: "quadra",   t: "Saque no saibro",      s: "" },
+  { n: "cor-por-do-sol", cat: "corrida",  t: "Trail na serra",       s: "wide" },
+  { n: "agu-natacao",    cat: "agua",     t: "Borboleta",            s: "" },
+  { n: "fut-voleio",     cat: "futebol",  t: "Voleio",               s: "tall" },
+  { n: "cic-estrada",    cat: "ciclismo", t: "Estrada aberta",       s: "wide" },
+  { n: "qua-cesta",      cat: "quadra",   t: "Cesta",                s: "" },
+  { n: "lut-barra",      cat: "lutas",    t: "Levantamento",         s: "" },
+  { n: "cor-largada",    cat: "corrida",  t: "Largada",              s: "wide" },
+  { n: "fut-terra",      cat: "futebol",  t: "Futebol de várzea",    s: "" },
+  { n: "cic-dupla",      cat: "ciclismo", t: "Treino na orla",       s: "" },
+  { n: "lut-cordas",     cat: "lutas",    t: "Battle rope",          s: "wide" },
+];
+
+const HERO = [
+  { n: "hero-futebol",   cat: "futebol",  t: "Final do campeonato" },
+  { n: "hero-atletismo", cat: "corrida",  t: "Largada dos 100 m" },
+  { n: "hero-ciclismo",  cat: "ciclismo", t: "Prova de estrada" },
+  { n: "hero-arena",     cat: "quadra",   t: "Noite de arena" },
+];
+
+const EVENTS = [
+  { n: "Corrida Noturna 10K",  d: "23 nov 2026 · 1.840 fotos", img: "cor-silhuetas", cat: "corrida",  tag: "Novo" },
+  { n: "Copa Amadora — Final", d: "16 nov 2026 · 960 fotos",   img: "fut-terra",     cat: "futebol",  tag: "Disponível" },
+  { n: "Desafio MTB Serra",    d: "09 nov 2026 · 1.210 fotos", img: "cic-estrada",   cat: "ciclismo", tag: "Disponível" },
+];
+
+/* ====== Helpers ====== */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const toast = (msg) => { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 3200); };
+const waLink = (text = "Olá! Vim pelo site e gostaria de um orçamento.") => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+/* NAV */
+const nav = $("#nav");
+addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 40), { passive: true });
+$("#burger").onclick = () => nav.classList.toggle("open");
+$$("#menu a").forEach(a => a.onclick = () => nav.classList.remove("open"));
+
+/* HERO SLIDER */
+const heroBg = $("#heroBg"), dots = $("#dots"), thumbs = $("#heroThumbs");
+HERO.forEach((h, i) => {
+  const c = CATS[h.cat];
+  heroBg.insertAdjacentHTML("beforeend", `<div class="slide${i ? "" : " on"}"><img src="${IMG(h.n)}" alt="${h.t}" ${i ? "" : 'fetchpriority="high"'}></div>`);
+  dots.insertAdjacentHTML("beforeend", `<button class="${i ? "" : "on"}" aria-label="Foto ${i + 1}"></button>`);
+  thumbs.insertAdjacentHTML("beforeend", `<button class="hthumb${i ? "" : " on"}" style="--c:${c.c}"><img src="${IMG(h.n)}" alt=""><div><small>${c.name}</small><b>${h.t}</b></div></button>`);
+});
+let hi = 0, heroTimer;
+const goHero = (i) => {
+  [heroBg, dots, thumbs].forEach(p => p.children[hi].classList.remove("on"));
+  hi = i;
+  [heroBg, dots, thumbs].forEach(p => { const el = p.children[hi]; void el.offsetWidth; el.classList.add("on"); });
+};
+const autoHero = () => { clearInterval(heroTimer); heroTimer = setInterval(() => goHero((hi + 1) % HERO.length), 6000); };
+[...dots.children, ...thumbs.children].forEach((d, k) => d.onclick = () => { goHero(k % HERO.length); autoHero(); });
+autoHero();
+
+/* MARQUEE */
+const words = ["Futebol", "Corrida de rua", "Ciclismo", "Futsal", "Vôlei", "Basquete", "Jiu-jitsu", "Triathlon", "MTB", "Natação", "Surf", "Tênis"];
+$("#marquee").innerHTML = [...words, ...words].map(w => `<span>${w}</span>`).join("");
+
+/* MODALIDADES */
+$("#mods").innerHTML = Object.entries(CATS).map(([k, c], i) => `
+  <a href="#portfolio" class="mod reveal d${i % 3}" style="--c:${c.c}" data-f="${k}">
+    <img src="${IMG(c.cover)}" alt="${c.name}" loading="lazy">
+    <span class="chip">${PHOTOS.filter(p => p.cat === k).length} fotos</span>
+    <div><h3>${c.name}</h3><p>${c.desc}</p></div>
+    <span class="arrow">${arrow}</span>
+  </a>`).join("");
+$("#mods").addEventListener("click", e => { const m = e.target.closest(".mod"); if (m) setFilter(m.dataset.f); });
+
+/* PORTFOLIO */
+const grid = $("#grid");
+$("#filters").innerHTML = `<button class="on" data-f="all">Todos</button>` +
+  Object.entries(CATS).map(([k, c]) => `<button data-f="${k}" style="--c:${c.c}"><i></i>${c.name}</button>`).join("");
+grid.innerHTML = PHOTOS.map((p, i) => `
+  <figure class="tile ${p.s} reveal" data-cat="${p.cat}" data-i="${i}" style="--c:${CATS[p.cat].c}" tabindex="0">
+    <img src="${IMG(p.n)}" alt="${p.t}" loading="lazy">
+    <span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+    <figcaption><small>${CATS[p.cat].name}</small><b>${p.t}</b></figcaption>
+  </figure>`).join("");
+
+function setFilter(f) {
+  $$("#filters button").forEach(x => x.classList.toggle("on", x.dataset.f === f));
+  grid.querySelectorAll(".tile").forEach(t => {
+    const show = f === "all" || t.dataset.cat === f;
+    t.classList.toggle("hide", !show);
+    if (show) { t.classList.remove("in"); requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add("in"))); }
+  });
+}
+$("#filters").onclick = (e) => { const b = e.target.closest("button"); if (b) setFilter(b.dataset.f); };
+
+/* LIGHTBOX */
+const lb = $("#lb"), lbImg = $("#lbImg");
+let cur = 0;
+const visible = () => [...grid.querySelectorAll(".tile:not(.hide)")].map(t => +t.dataset.i);
+const showLb = (i) => {
+  cur = i; const p = PHOTOS[i];
+  lbImg.src = IMG(p.n); lbImg.alt = p.t;
+  $("#lbCap").innerHTML = `<b>${p.t}</b> · ${CATS[p.cat].name}`;
+  lb.classList.add("open"); document.body.style.overflow = "hidden";
+};
+const stepLb = (d) => { const v = visible(); const k = v.indexOf(cur); showLb(v[(k + d + v.length) % v.length]); };
+const closeLb = () => { lb.classList.remove("open"); document.body.style.overflow = ""; };
+grid.addEventListener("click", e => { const t = e.target.closest(".tile"); if (t) showLb(+t.dataset.i); });
+grid.addEventListener("keydown", e => { const t = e.target.closest(".tile"); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); showLb(+t.dataset.i); } });
+$("#lbClose").onclick = closeLb; $("#lbPrev").onclick = () => stepLb(-1); $("#lbNext").onclick = () => stepLb(1);
+lb.onclick = e => { if (e.target === lb) closeLb(); };
+addEventListener("keydown", e => {
+  if (!lb.classList.contains("open")) return;
+  if (e.key === "Escape") closeLb(); if (e.key === "ArrowLeft") stepLb(-1); if (e.key === "ArrowRight") stepLb(1);
+});
+let tx = 0; lb.addEventListener("touchstart", e => tx = e.touches[0].clientX, { passive: true });
+lb.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) stepLb(dx < 0 ? 1 : -1); });
+
+/* BEFORE / AFTER */
+const ba = $("#ba");
+ba.querySelector("input").addEventListener("input", e => ba.style.setProperty("--x", e.target.value + "%"));
+
+/* PARALLAX */
+const px = $("#parallax");
+addEventListener("scroll", () => {
+  const r = px.parentElement.getBoundingClientRect();
+  if (r.bottom > 0 && r.top < innerHeight) px.style.transform = `translateY(${(r.top + r.height / 2 - innerHeight / 2) * -0.15}px)`;
+}, { passive: true });
+
+/* EVENTS + SEARCH */
+$("#events").innerHTML = EVENTS.map((e, i) => `
+  <a href="#searchCard" class="event reveal d${i}" data-ev="${i}" style="--c:${CATS[e.cat].c}">
+    <div class="ev-img"><img src="${IMG(e.img)}" alt="${e.n}" loading="lazy"></div>
+    <div><h4>${e.n}</h4><p>${e.d}</p></div>
+    <span class="tag">${e.tag}</span>
+  </a>`).join("");
+$("#ev").innerHTML = EVENTS.map((e, i) => `<option value="${i}">${e.n}</option>`).join("");
+$("#events").addEventListener("click", e => { const a = e.target.closest(".event"); if (a) { $("#ev").value = a.dataset.ev; setTimeout(() => $("#bib").focus({ preventScroll: true }), 600); } });
+
+const runSearch = () => {
+  const q = $("#bib").value.trim();
+  if (!q) { toast("Digite seu número de peito ou nome 🙂"); $("#bib").focus(); return; }
+  const btn = $("#searchBtn"), lbl = btn.querySelector("span");
+  btn.disabled = true; btn.style.opacity = .7; lbl.textContent = "Buscando...";
+  setTimeout(() => {
+    btn.disabled = false; btn.style.opacity = 1; lbl.textContent = "Buscar fotos";
+    const ev = EVENTS[$("#ev").value];
+    const pool = [...PHOTOS.filter(p => p.cat === ev.cat), ...HERO.filter(h => h.cat === ev.cat), ...PHOTOS];
+    const list = [...new Map(pool.map(p => [p.n, p])).values()].slice(0, 8);
+    $("#rCount").textContent = 5 + (q.length * 3) % 9;
+    $("#thumbs").innerHTML = list.map(p => `<div class="thumb"><img src="${IMG(p.n)}" alt="Prévia com marca d'água" loading="lazy"></div>`).join("");
+    $("#results").classList.add("show");
+  }, 900);
+};
+$("#searchBtn").onclick = runSearch;
+$("#bib").addEventListener("keydown", e => { if (e.key === "Enter") runSearch(); });
+$("#buyBtn").onclick = () => toast("Protótipo: aqui entraria o pagamento via Pix / cartão 💳");
+
+/* INSTAGRAM STRIP */
+$("#insta").innerHTML = ["qua-volei", "agu-surf", "qua-saibro", "fut-chute", "agu-natacao", "cor-por-do-sol"].map(n =>
+  `<a href="https://www.instagram.com/rbaggiofotografia" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="${IMG(n)}" alt="" loading="lazy"></a>`).join("");
+
+/* WHATSAPP */
+$$(".js-whats").forEach(a => { a.href = waLink(); a.target = "_blank"; a.rel = "noopener"; });
+$("#contactForm").onsubmit = (e) => {
+  e.preventDefault();
+  const d = $("#cDate").value ? new Date($("#cDate").value + "T12:00").toLocaleDateString("pt-BR") : "a definir";
+  const msg = `Olá! Vim pelo site da RB Fotografia.\n\n*Nome:* ${$("#cName").value}\n*WhatsApp:* ${$("#cPhone").value}\n*Serviço:* ${$("#cType").value}\n*Data:* ${d}\n*Detalhes:* ${$("#cMsg").value || "-"}`;
+  window.open(waLink(msg), "_blank");
+  toast("Abrindo o WhatsApp com sua mensagem ✅");
+};
+
+/* COUNTERS + REVEAL */
+const io = new IntersectionObserver((entries) => entries.forEach(en => {
+  if (!en.isIntersecting) return;
+  const el = en.target; el.classList.add("in"); io.unobserve(el);
+  if (el.dataset.count) {
+    const end = +el.dataset.count, pre = el.dataset.prefix || "", suf = el.dataset.suffix || "", t0 = performance.now();
+    const tick = (t) => { const k = Math.min((t - t0) / 1600, 1), v = Math.round(end * (1 - Math.pow(1 - k, 3))); el.textContent = pre + v + suf; if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+}), { threshold: .12 });
+$$(".reveal,[data-count]").forEach(el => io.observe(el));
+
+$("#yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
